@@ -1,23 +1,26 @@
 using System;
 using System.Collections.Generic;
 
-public class ExtrinsicRewardProvider : BaseRewardProvider
+namespace mla
 {
-    public bool AddGroupmateRewards { get; set; }
-
-    public ExtrinsicRewardProvider(BehaviorSpec specs, RewardSignalSettings settings)
-        : base(specs, settings)
+    public class ExtrinsicRewardProvider : BaseRewardProvider
     {
-        AddGroupmateRewards = false;
-    }
+        public bool AddGroupmateRewards { get; set; }
 
-    public override Array Evaluate(AgentBuffer miniBatch)
-    {
-        throw new NotImplementedException();
-    }
+        public ExtrinsicRewardProvider(BehaviorSpec specs, RewardSignalSettings settings)
+            : base(specs, settings)
+        {
+            AddGroupmateRewards = false;
+        }
 
-    public override Dictionary<string, Array> Update(AgentBuffer miniBatch)
-    {
-        return new Dictionary<string, Array>();
+        public override Array Evaluate(AgentBuffer miniBatch)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override Dictionary<string, Array> Update(AgentBuffer miniBatch)
+        {
+            return new Dictionary<string, Array>();
+        }
     }
 }

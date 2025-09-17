@@ -1,32 +1,35 @@
 using System;
 using System.Collections.Generic;
 
-public static class RewardProviderFactory
+namespace mla
 {
-    private static readonly Dictionary<RewardSignalType, Type> NameToClass = new Dictionary<RewardSignalType, Type>
+    public static class RewardProviderFactory
     {
-        { RewardSignalType.EXTRINSIC, typeof(ExtrinsicRewardProvider) },
-        { RewardSignalType.CURIOSITY, typeof(CuriosityRewardProvider) },
-        { RewardSignalType.GAIL, typeof(GAILRewardProvider) },
-        { RewardSignalType.RND, typeof(RNDRewardProvider) }
-    };
-
-    public static BaseRewardProvider CreateRewardProvider(RewardSignalType name, BehaviorSpec specs, RewardSignalSettings settings)
-    {
-        if (!NameToClass.TryGetValue(name, out var rewardClass))
+        private static readonly Dictionary<RewardSignalType, Type> NameToClass = new Dictionary<RewardSignalType, Type>
         {
-            throw new Exception($"Unknown reward signal type {name}");
-        }
+            { RewardSignalType.EXTRINSIC, typeof(ExtrinsicRewardProvider) },
+            { RewardSignalType.CURIOSITY, typeof(CuriosityRewardProvider) },
+            { RewardSignalType.GAIL, typeof(GAILRewardProvider) },
+            { RewardSignalType.RND, typeof(RNDRewardProvider) }
+        };
 
-        return (BaseRewardProvider)Activator.CreateInstance(rewardClass, specs, settings);
+        public static BaseRewardProvider CreateRewardProvider(RewardSignalType name, BehaviorSpec specs, RewardSignalSettings settings)
+        {
+            if (!NameToClass.TryGetValue(name, out var rewardClass))
+            {
+                throw new Exception($"Unknown reward signal type {name}");
+            }
+
+            return (BaseRewardProvider)Activator.CreateInstance(rewardClass, specs, settings);
+        }
     }
-}
 
 // Dummy enum
-public enum RewardSignalType
-{
-    EXTRINSIC,
-    CURIOSITY,
-    GAIL,
-    RND
+    public enum RewardSignalType
+    {
+        EXTRINSIC,
+        CURIOSITY,
+        GAIL,
+        RND
+    }
 }

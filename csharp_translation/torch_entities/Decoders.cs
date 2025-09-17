@@ -3,18 +3,21 @@ using System.Collections.Generic;
 
 // using MLAgents.TorchUtils; // Placeholder for torch
 
-public class ValueHeads : NNModule
+namespace mla
 {
-    public List<string> StreamNames { get; }
-    public object ValueHeadsDict { get; } // nn.ModuleDict
-
-    public ValueHeads(List<string> streamNames, int inputSize, int outputSize = 1)
+    public class ValueHeads : NNModule
     {
-        throw new NotImplementedException();
-    }
+        public List<string> StreamNames { get; }
+        public object ValueHeadsDict { get; } // nn.ModuleDict
 
-    public Dictionary<string, object> Forward(object hidden) // Dictionary<string, torch.Tensor>
-    {
-        throw new NotImplementedException();
+        public ValueHeads(List<string> streamNames, int inputSize, int outputSize = 1)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Dictionary<string, object> Forward(object hidden) // Dictionary<string, torch.Tensor>
+        {
+            throw new NotImplementedException();
+        }
     }
 }
